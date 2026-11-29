@@ -25,7 +25,8 @@ class ExpenseTableView extends GetView<ExpenseTableController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: BaseAppBar(
-        postFixtitleText: " - Table",
+        titleText: "Transaksi",
+        postFixtitleText: " - Tabel",
         centerTitle: false,
         actions: [
           IconButton(
@@ -107,7 +108,7 @@ class ExpenseTableView extends GetView<ExpenseTableController> {
                                 5: FlexColumnWidth(1.5),
                               },
                               border: const TableBorder(
-                                verticalInside: BorderSide(),
+                                // verticalInside: BorderSide(),
                                 right: BorderSide(),
                                 left: BorderSide(),
                               ),
@@ -129,7 +130,7 @@ class ExpenseTableView extends GetView<ExpenseTableController> {
                                       "Total Pengeluaran",
                                       isBold: true,
                                     ),
-                                    TableText("Sisa", isBold: true),
+                                    TableText("Sisa Saldo", isBold: true),
                                   ],
                                 ),
                                 ...List.generate(

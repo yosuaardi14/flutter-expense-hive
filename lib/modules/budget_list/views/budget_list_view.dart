@@ -18,7 +18,7 @@ class BudgetListView extends GetView<BudgetListController> {
       onRefresh: controller.listData,
       child: Scaffold(
         appBar: BaseAppBar(
-          titleText: "Budget App - List",
+          titleText: "Anggaran - Daftar",
           centerTitle: false,
           actions: [
             IconButton(

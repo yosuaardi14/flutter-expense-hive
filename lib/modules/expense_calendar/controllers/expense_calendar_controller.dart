@@ -12,7 +12,7 @@ class ExpenseCalendarController extends ExpenseBaseController {
   // final payment = Constant.dropdownPayment[0].obs;
   final startWeekDay = 0.obs;
   final sisaWeekDay = 0.obs;
-  final mode = Constant.outcome.obs;
+  final mode = Constant.pengeluaran.obs;
   final month = "0".obs;
   final year = "2025".obs;
   final selectedPayment = [...Constant.dropdownPayment].obs;
@@ -38,8 +38,8 @@ class ExpenseCalendarController extends ExpenseBaseController {
 
   Future<void> listData() async {
     listExpense.value = await expenseService.fetchListFilterData(
-      mode.value == Constant.outcome,
-      type.value != Constant.semua && mode.value == Constant.outcome
+      mode.value == Constant.pengeluaran,
+      type.value != Constant.semua && mode.value == Constant.pengeluaran
           ? type.value
           : null,
       selectedPayment,
@@ -47,23 +47,24 @@ class ExpenseCalendarController extends ExpenseBaseController {
       DateTime(int.parse(year.value), int.parse(month.value) + 1, 1),
     );
 
-    final now = DateTime.now();
+    // final now = DateTime.now();
     totalSpendMap.value = {
-      "Bulan ini": await expenseService.sumRange(
-        mode.value == Constant.outcome,
-        DateTime(int.parse(year.value), int.parse(month.value), 1),
-        DateTime(int.parse(year.value), int.parse(month.value) + 1, 1),
-      ),
-      "Bulan lalu": await expenseService.sumRange(
-        mode.value == Constant.outcome,
-        DateTime(now.year, now.month - 1, 1),
-        DateTime(now.year, now.month, 1),
-      ),
-      "Tahun ini": await expenseService.sumRange(
-        mode.value == Constant.outcome,
-        DateTime(now.year, 1, 1),
-        DateTime(now.year + 1, 1, 1),
-      ),
+      // "Bulan ini": await expenseService.sumRange(
+      //   mode.value == Constant.pengeluaran,
+      //   DateTime(int.parse(year.value), int.parse(month.value), 1),
+      //   DateTime(int.parse(year.value), int.parse(month.value) + 1, 1),
+      // ),
+      // "Bulan lalu": await expenseService.sumRange(
+      //   mode.value == Constant.pengeluaran,
+      //   DateTime(now.year, now.month - 1, 1),
+      //   DateTime(now.year, now.month, 1),
+      // ),
+      // "Tahun ini": await expenseService.sumRange(
+      //   mode.value == Constant.pengeluaran,
+      //   DateTime(now.year, 1, 1),
+      //   DateTime(now.year + 1, 1, 1),
+      // ),
+      "List": calcTotalSpending(listExpense),
     };
 
     calculateDayInMonth();

@@ -24,12 +24,11 @@ class _ExpenseAddViewState extends State<ExpenseAddView> {
   void initState() {
     super.initState();
     controller = Get.put(ExpenseAddController());
-  }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    controller.checkArguments(ModalRoute.of(context)?.settings.arguments);
+      controller.checkArguments(ModalRoute.of(context)?.settings.arguments);
+    });
   }
 
   @override

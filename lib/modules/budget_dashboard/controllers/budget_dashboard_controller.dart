@@ -21,7 +21,7 @@ class BudgetDashboardController extends ExpenseBaseController {
   final percentageBudget = 0.0.obs;
   final remainderBudget = 0.0.obs;
 
-  final tabIndex = 0.obs;
+  final tabIndex = 1.obs;
   final selectedWeek = "1".obs;
   final selectedDay = "1".obs;
   final listWeek = <String>[].obs;
@@ -47,10 +47,18 @@ class BudgetDashboardController extends ExpenseBaseController {
       start: DateTime(now.year, now.month, 1),
       end: now,
     );
+    selectedDay.value = now.day.toString();
+    selectedWeek.value = getCurrentWeek().toString();
+  }
+
+  void resetSelected() {
+    selectedDay.value = "1";
+    selectedWeek.value = "1";
   }
 
   @override
   void onReady() {
+    super.onReady();
     listData();
   }
 
@@ -65,7 +73,8 @@ class BudgetDashboardController extends ExpenseBaseController {
     int currentWeek = 1;
     if (tabIndex.value == 1) {
       int day = 1;
-      if (Constant.dropdownBudgetPeriod[periodIndex.first] == Constant.perHari) {
+      if (Constant.dropdownBudgetPeriod[periodIndex.first] ==
+          Constant.perHari) {
         day = int.parse(selectedDay.value);
       }
       selectedDate = DateTime.tryParse(
@@ -86,7 +95,8 @@ class BudgetDashboardController extends ExpenseBaseController {
           (i) => (i + 1).toString(),
         );
         currentWeek = int.tryParse(selectedWeek.value) ?? 1;
-        if (Constant.dropdownBudgetPeriod[periodIndex.first] == Constant.perMinggu &&
+        if (Constant.dropdownBudgetPeriod[periodIndex.first] ==
+                Constant.perMinggu &&
             currentWeek > 1) {
           selectedDate = selectedDate.add(
             Duration(days: (currentWeek - 1) * 7 - (selectedDate.weekday - 1)),
@@ -152,7 +162,8 @@ class BudgetDashboardController extends ExpenseBaseController {
   ) {
     List<Budget> result = source
         .where(
-          (element) => element.parentid == null && element.period == Constant.perHari,
+          (element) =>
+              element.parentid == null && element.period == Constant.perHari,
         )
         .map((e) {
           Budget budget = Budget(
@@ -232,7 +243,8 @@ class BudgetDashboardController extends ExpenseBaseController {
             totalExpense: 0,
             percentage: 0,
           );
-          if (Constant.dropdownBudgetPeriod[periodIndex.first] == Constant.perBulan) {
+          if (Constant.dropdownBudgetPeriod[periodIndex.first] ==
+              Constant.perBulan) {
             budget.totalExpense = totalSpend(
               getMonthExpenses(type: e.type, selected: selectedDate),
             );
@@ -269,7 +281,8 @@ class BudgetDashboardController extends ExpenseBaseController {
             budget.remainder = budget.amount - (budget.totalExpense ?? 0);
             budget.percentage = calculatePercentage(budget);
           }
-          if (Constant.dropdownBudgetPeriod[periodIndex.first] == Constant.perHari) {
+          if (Constant.dropdownBudgetPeriod[periodIndex.first] ==
+              Constant.perHari) {
             budget.amount =
                 budget.children
                     .firstWhereOrNull(

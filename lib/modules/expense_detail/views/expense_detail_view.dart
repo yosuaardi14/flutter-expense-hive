@@ -23,13 +23,24 @@ class ExpenseDetailView extends StatelessWidget {
         contentPadding: EdgeInsets.zero,
         title: Text(data.title),
         subtitle: Text(data.type),
-        leading: CircleAvatar(
-          backgroundColor: Colors.green,
+        leading: Container(
+          padding: EdgeInsets.symmetric(vertical: 10, horizontal: 12.5),
+          decoration: BoxDecoration(
+            color: Colors.green,
+            borderRadius: BorderRadius.circular(5),
+          ),
           child: Text(
             data.payment.substring(0, 1),
             style: const TextStyle(color: Colors.white),
           ),
         ),
+        // CircleAvatar(
+        //   backgroundColor: Colors.green,
+        //   child: Text(
+        //     data.payment.substring(0, 1),
+        //     style: const TextStyle(color: Colors.white),
+        //   ),
+        // ),
         trailing: Chip(label: Text(rupiahFormat(data.amount.toDouble()))),
       ),
     );

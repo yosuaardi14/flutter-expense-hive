@@ -6,21 +6,21 @@ class BaseDrawer extends StatelessWidget {
   const BaseDrawer({super.key});
 
   static const Map<String, dynamic> drawerItem = {
-    // "Home": Routes.HOME,
-    "Expense": Routes.EXPENSE,
-    "Budget": Routes.BUDGET,
-    "Setting": Routes.SETTING,
+    // "Beranda": Routes.HOME,
+    "Transaksi": Routes.EXPENSE,
+    "Anggaran": Routes.BUDGET,
+    "Pengaturan": Routes.SETTING,
   };
 
   Icon getIcon(String menu) {
     switch (menu) {
-      case "Home":
+      case "Beranda":
         return const Icon(Icons.home);
-      case "Expense":
+      case "Transaksi":
         return const Icon(Icons.attach_money);
-      case "Budget":
+      case "Anggaran":
         return const Icon(Icons.account_balance_wallet);
-      case "Setting":
+      case "Pengaturan":
         return const Icon(Icons.settings);
     }
     return const Icon(Icons.menu);
@@ -43,7 +43,10 @@ class BaseDrawer extends StatelessWidget {
                     style: FlutterLogoStyle.markOnly,
                     textColor: Colors.white,
                   ),
-                  Text("Expense App", style: TextStyle(color: Colors.white, fontSize: 36)),
+                  Text(
+                    "Expense App",
+                    style: TextStyle(color: Colors.white, fontSize: 36),
+                  ),
                 ],
               ),
             ),

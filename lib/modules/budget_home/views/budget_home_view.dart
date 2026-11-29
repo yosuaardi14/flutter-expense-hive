@@ -30,14 +30,17 @@ class BudgetHomeView extends GetView<BudgetHomeController> {
           onTap: controller.onChange,
           items: const [
             BottomNavigationBarItem(
-              label: "Dashboard",
-              icon: Icon(Icons.dashboard),
+              label: "Riwayat",
+              icon: Icon(Icons.history),
             ),
             // BottomNavigationBarItem(
             //   label: "Calendar",
             //   icon: Icon(Icons.calendar_month),
             // ),
-            BottomNavigationBarItem(label: "List", icon: Icon(Icons.list_alt)),
+            BottomNavigationBarItem(
+              label: "Daftar",
+              icon: Icon(Icons.list_alt),
+            ),
             // BottomNavigationBarItem(
             //   label: "Setting",
             //   icon: Icon(Icons.settings),

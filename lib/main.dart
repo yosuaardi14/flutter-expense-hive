@@ -10,9 +10,11 @@ import 'package:flutter_expense_app/services/sqlite_database.dart';
 import 'package:flutter_expense_app/services/sqlite_expense_service.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting("id");
   const String storage = String.fromEnvironment("storage");
   if (kIsWeb || storage == "hive") {
     await Hive.initFlutter();

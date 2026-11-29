@@ -3,16 +3,21 @@ class Constant {
   static const String perHari = "Per Hari";
   static const String perMinggu = "Per Minggu";
   static const String perBulan = "Per Bulan";
+  static const String balance = "Balance";
   static const String expense = "Expense";
   static const String budget = "Budget";
   static const String outcome = "Outcome";
   static const String income = "Income";
+  static const String transaction = "Transaction";
+  static const String saldo = "Saldo";
+  static const String anggaran = "Anggaran";
   static const String pengeluaran = "Pengeluaran";
   static const String pemasukan = "Pemasukan";
-  static const String importModeMerge = "Merge";
-  static const String importModeInsert = "Insert";
-  static const String importModeReplace = "Replace";
-  static const String importModeUpdate = "Update";
+  static const String transaksi = "Transaksi";
+  static const String importModeMerge = "Gabung";
+  static const String importModeInsert = "Tambah";
+  static const String importModeReplace = "Ganti";
+  static const String importModeUpdate = "Ubah";
 
   static const Map<String, String> dropdownMonth = {
     "0": semua,
@@ -74,7 +79,7 @@ class Constant {
     "Lainnya",
   ];
 
-  static const List<String> mode = [outcome, income];
+  static const List<String> mode = [pengeluaran, pemasukan];
 
   static const List<String> dropdownBudgetPeriod = [
     perHari,

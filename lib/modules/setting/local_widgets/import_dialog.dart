@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_expense_app/utils/constant.dart';
 import 'package:get/get.dart';
 
 import '../controllers/setting_controller.dart';
@@ -30,7 +31,7 @@ class ImportDialog extends GetView<SettingController> {
                 child: Column(
                   children: [
                     RadioListTile(
-                      title: Text("Merge"),
+                      title: Text(Constant.importModeMerge),
                       subtitle: Text("Impor data yang belum ada"),
                       isThreeLine: true,
                       contentPadding: EdgeInsets.zero,
@@ -39,10 +40,10 @@ class ImportDialog extends GetView<SettingController> {
                         horizontal: -4,
                         vertical: -4,
                       ),
-                      value: "Merge",
+                      value: Constant.importModeMerge,
                     ),
                     RadioListTile(
-                      title: Text("Replace"),
+                      title: Text(Constant.importModeReplace),
                       subtitle: Text(
                         "Menghapus semua data lama dan mengimpor semua data",
                       ),
@@ -53,10 +54,10 @@ class ImportDialog extends GetView<SettingController> {
                         horizontal: -4,
                         vertical: -4,
                       ),
-                      value: "Replace",
+                      value: Constant.importModeReplace,
                     ),
                     RadioListTile(
-                      title: Text("Insert"),
+                      title: Text(Constant.importModeInsert),
                       subtitle: Text("Impor semua data sebagai data baru"),
                       isThreeLine: true,
                       contentPadding: EdgeInsets.zero,
@@ -65,10 +66,10 @@ class ImportDialog extends GetView<SettingController> {
                         horizontal: -4,
                         vertical: -4,
                       ),
-                      value: "Insert",
+                      value: Constant.importModeInsert,
                     ),
                     RadioListTile(
-                      title: Text("Update"),
+                      title: Text(Constant.importModeUpdate),
                       subtitle: Text(
                         "Mengubah data dan menambahkan data yang belum ada",
                       ),
@@ -79,7 +80,7 @@ class ImportDialog extends GetView<SettingController> {
                         horizontal: -4,
                         vertical: -4,
                       ),
-                      value: "Update",
+                      value: Constant.importModeUpdate,
                     ),
                   ],
                 ),
@@ -94,7 +95,7 @@ class ImportDialog extends GetView<SettingController> {
             // ),
             ElevatedButton(
               onPressed: controller.onClickImport,
-              child: Text("Import"),
+              child: Text("Impor"),
             ),
             const SizedBox(height: 10),
           ],

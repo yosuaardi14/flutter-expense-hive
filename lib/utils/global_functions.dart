@@ -74,6 +74,10 @@ class GF {
     );
   }
 
+  static String dateFormat(DateTime date, {String format = 'dd-MM-yyyy'}) {
+    return DateFormat(format, "id").format(date);
+  }
+
   static DateTime stringToDateTime(String date) {
     String day = date.split("-")[0];
     String month = date.split("-")[1];

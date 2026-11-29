@@ -23,7 +23,7 @@ class BudgetDashboardView extends GetView<BudgetDashboardController> {
           initialIndex: tabIdx,
           child: Scaffold(
             appBar: BaseAppBar(
-              titleText: "Budget App - Dashboard",
+              titleText: "Anggaran - Riwayat",
               centerTitle: false,
               actions: [
                 IconButton(
@@ -37,16 +37,16 @@ class BudgetDashboardView extends GetView<BudgetDashboardController> {
             drawer: const BaseDrawer(),
             body: Column(
               children: [
-                TabBar(
-                  labelColor: Colors.purple,
-                  tabs: [
-                    Tab(text: "Current".toUpperCase()),
-                    Tab(text: "All".toUpperCase()),
-                  ],
-                  onTap: (value) {
-                    controller.onChangeTab(value);
-                  },
-                ),
+                // TabBar(
+                //   labelColor: Colors.purple,
+                //   tabs: [
+                //     Tab(text: "Current".toUpperCase()),
+                //     Tab(text: "All".toUpperCase()),
+                //   ],
+                //   onTap: (value) {
+                //     controller.onChangeTab(value);
+                //   },
+                // ),
                 Obx(() {
                   if (controller.tabIndex.value == 0) {
                     return const SizedBox();
@@ -118,10 +118,12 @@ class BudgetDashboardView extends GetView<BudgetDashboardController> {
                         listYear: controller.listYear,
                         onChangedYear: (val) {
                           controller.year.value = val!;
+                          controller.resetSelected();
                           controller.listData();
                         },
                         onChangedMonth: (val) {
                           controller.month.value = val!;
+                          controller.resetSelected();
                           controller.listData();
                         },
                       );
@@ -141,7 +143,7 @@ class BudgetDashboardView extends GetView<BudgetDashboardController> {
                           Padding(
                             padding: const EdgeInsets.only(top: 10.0),
                             child: Text(
-                              "Total Budget - ${Constant.dropdownMonthOnly[controller.month.value]} ${controller.year.value}",
+                              "Total Anggaran - ${Constant.dropdownMonthOnly[controller.month.value]} ${controller.year.value}",
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
                           ),
@@ -177,9 +179,9 @@ class BudgetDashboardView extends GetView<BudgetDashboardController> {
                       child: SegmentedButton(
                         style: ButtonStyle(),
                         segments: [
-                          ButtonSegment(value: 0, label: Text("Daily")),
-                          ButtonSegment(value: 1, label: Text("Weekly")),
-                          ButtonSegment(value: 2, label: Text("Monthly")),
+                          ButtonSegment(value: 0, label: Text("Harian")),
+                          ButtonSegment(value: 1, label: Text("Mingguan")),
+                          ButtonSegment(value: 2, label: Text("Bulanan")),
                         ],
                         selected: controller.periodIndex(),
                         onSelectionChanged: (val) {

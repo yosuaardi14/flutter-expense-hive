@@ -19,7 +19,8 @@ class ExpenseCalendarView extends GetView<ExpenseCalendarController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: BaseAppBar(
-        postFixtitleText: " - Calendar",
+        titleText: "Transaksi",
+        postFixtitleText: " - Kalender",
         centerTitle: false,
         actions: [
           IconButton(
@@ -32,7 +33,7 @@ class ExpenseCalendarView extends GetView<ExpenseCalendarController> {
       ),
       drawer: const BaseDrawer(),
       body: RefreshIndicator(
-      onRefresh: controller.listData,
+        onRefresh: controller.listData,
         child: Column(
           children: [
             Padding(
@@ -43,7 +44,7 @@ class ExpenseCalendarView extends GetView<ExpenseCalendarController> {
                   Obx(() {
                     final modeValue = controller.mode.value;
                     final typeValue = controller.type.value;
-                    bool showTypeFilter = modeValue == Constant.outcome;
+                    bool showTypeFilter = modeValue == Constant.pengeluaran;
                     return ModeTypeFilter(
                       modeValue: modeValue,
                       typeValue: typeValue,
@@ -93,7 +94,7 @@ class ExpenseCalendarView extends GetView<ExpenseCalendarController> {
               );
             }),
             Obx(() {
-              final totalMonth = controller.totalSpendMap()["Bulan ini"];
+              final totalMonth = controller.totalSpendMap()["List"];
               return Card(
                 elevation: 3,
                 child: Padding(
@@ -115,18 +116,20 @@ class ExpenseCalendarView extends GetView<ExpenseCalendarController> {
               );
             }),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
               child: Row(
-                // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                spacing: 5,
                 children: [
                   ...Constant.hari.map(
                     (e) => Expanded(
                       child: Container(
+                        padding: EdgeInsets.symmetric(vertical: 5),
                         decoration: BoxDecoration(
-                          border: Border.all(
-                            strokeAlign: BorderSide.strokeAlignOutside,
-                          ),
-                          color: Colors.purple,
+                          borderRadius: BorderRadius.circular(5),
+                          // border: Border.all(
+                          //   strokeAlign: BorderSide.strokeAlignOutside,
+                          // ),
+                          color: e == "Minggu" ? Colors.red : Colors.blue,
                         ),
                         child: Text(
                           e,
@@ -155,13 +158,17 @@ class ExpenseCalendarView extends GetView<ExpenseCalendarController> {
                         horizontal: 5,
                         vertical: 1,
                       ),
+                      mainAxisSpacing: 5,
+                      crossAxisSpacing: 5,
                       children: [
                         ...List.generate(
                           startWeekDay,
                           (index) => Container(
                             decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
                               border: Border.all(
                                 strokeAlign: BorderSide.strokeAlignOutside,
+                                color: Colors.grey,
                               ),
                               color: Colors.white,
                             ),
@@ -179,8 +186,10 @@ class ExpenseCalendarView extends GetView<ExpenseCalendarController> {
                                   },
                             child: Container(
                               decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   strokeAlign: BorderSide.strokeAlignOutside,
+                                  color: Colors.grey,
                                 ),
                                 color: Colors.white,
                               ),
@@ -211,8 +220,10 @@ class ExpenseCalendarView extends GetView<ExpenseCalendarController> {
                             7 - sisaWeekDay,
                             (index) => Container(
                               decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   strokeAlign: BorderSide.strokeAlignOutside,
+                                  color: Colors.grey,
                                 ),
                                 color: Colors.white,
                               ),

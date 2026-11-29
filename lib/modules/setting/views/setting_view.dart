@@ -12,7 +12,7 @@ class SettingView extends GetView<SettingController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const BaseAppBar(
-        titleText: "Setting",
+        titleText: "Pengaturan",
         // postFixtitleText: " - Setting",
         centerTitle: false,
       ),
@@ -22,21 +22,21 @@ class SettingView extends GetView<SettingController> {
           Card(
             child: ListTile(
               trailing: const Icon(Icons.download, color: Colors.purple),
-              title: const Text("Export Expense CSV"),
+              title: const Text("Ekspor Expense CSV"),
               onTap: controller.exportToCSV,
             ),
           ),
           Card(
             child: ListTile(
               trailing: const Icon(Icons.upload, color: Colors.purple),
-              title: const Text("Import Expense CSV"),
+              title: const Text("Impor Expense CSV"),
               onTap: controller.importFromCSV,
             ),
           ),
           Card(
             child: ListTile(
               trailing: const Icon(Icons.delete, color: Colors.purple),
-              title: const Text("Delete Data Expense"),
+              title: const Text("Hapus Data Expense"),
               onTap: controller.resetDataRange,
             ),
           ),
@@ -51,14 +51,14 @@ class SettingView extends GetView<SettingController> {
           Card(
             child: ListTile(
               trailing: const Icon(Icons.download, color: Colors.purple),
-              title: const Text("Export Budget CSV"),
+              title: const Text("Ekspor Budget CSV"),
               onTap: controller.exportBudgetToCSV,
             ),
           ),
           Card(
             child: ListTile(
               trailing: const Icon(Icons.upload, color: Colors.purple),
-              title: const Text("Import Budget CSV"),
+              title: const Text("Impor Budget CSV"),
               onTap: controller.importBudgetFromCSV,
             ),
           ),

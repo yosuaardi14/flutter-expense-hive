@@ -44,6 +44,42 @@ abstract class ExpenseBaseController extends BaseController {
     data.value = sorted;
   }
 
+  void groupByCategory(
+    List<Expense> list,
+    RxMap<String, dynamic> data, {
+    bool ascending = false,
+  }) {
+    final grouped = groupBy(list, (e) => e.type);
+
+    final sorted = Map.fromEntries(
+      grouped.entries.toList()..sort(
+        (a, b) => ascending
+            ? calcTotalSpending(a.value).compareTo(calcTotalSpending(b.value))
+            : calcTotalSpending(b.value).compareTo(calcTotalSpending(a.value)),
+      ),
+    );
+
+    data.value = sorted;
+  }
+
+  void groupByPayment(
+    List<Expense> list,
+    RxMap<String, dynamic> data, {
+    bool ascending = false,
+  }) {
+    final grouped = groupBy(list, (e) => e.payment);
+
+    final sorted = Map.fromEntries(
+      grouped.entries.toList()..sort(
+        (a, b) => ascending
+            ? calcTotalSpending(a.value).compareTo(calcTotalSpending(b.value))
+            : calcTotalSpending(b.value).compareTo(calcTotalSpending(a.value)),
+      ),
+    );
+
+    data.value = sorted;
+  }
+
   double calcTotalSpending(List<Expense>? data) {
     if (data == null) return 0;
     return data.fold(0.0, (sum, item) => sum + item.amount);

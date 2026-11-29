@@ -32,14 +32,14 @@ class ExpenseHomeView extends GetView<ExpenseHomeController> {
           onTap: controller.onChange,
           items: const [
             BottomNavigationBarItem(
-              label: "Table",
+              label: "Tabel",
               icon: Icon(Icons.table_view_outlined),
             ),
             BottomNavigationBarItem(
-              label: "Calendar",
+              label: "Kalender",
               icon: Icon(Icons.calendar_month),
             ),
-            BottomNavigationBarItem(label: "List", icon: Icon(Icons.list_alt)),
+            BottomNavigationBarItem(label: "Daftar", icon: Icon(Icons.list_alt)),
             // BottomNavigationBarItem(
             //   label: "Setting",
             //   icon: Icon(Icons.settings),

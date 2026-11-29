@@ -24,7 +24,10 @@ class PaymentFilter extends StatelessWidget {
       children: paymentList
           .map(
             (e) => ChoiceChip(
-              selectedColor: Colors.purple,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadiusGeometry.circular(5),
+              ),
+              selectedColor: Colors.green,
               label: SizedBox(
                 width:
                     mediaQueryWidth / paymentList.length -
